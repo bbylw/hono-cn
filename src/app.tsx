@@ -12,6 +12,24 @@ import DevExperience from './pages/docs/concepts/developer-experience'
 import Stacks from './pages/docs/concepts/stacks'
 import Basic from './pages/docs/getting-started/basic'
 import Runtimes from './pages/docs/getting-started/runtimes'
+import CloudflareWorkers from './pages/docs/getting-started/cloudflare-workers'
+import CloudflareWorkersVite from './pages/docs/getting-started/cloudflare-workers-vite'
+import CloudflarePages from './pages/docs/getting-started/cloudflare-pages'
+import Deno from './pages/docs/getting-started/deno'
+import Bun from './pages/docs/getting-started/bun'
+import Fastly from './pages/docs/getting-started/fastly'
+import Vercel from './pages/docs/getting-started/vercel'
+import Nextjs from './pages/docs/getting-started/nextjs'
+import Netlify from './pages/docs/getting-started/netlify'
+import AwsLambda from './pages/docs/getting-started/aws-lambda'
+import LambdaEdge from './pages/docs/getting-started/lambda-edge'
+import AzureFunctions from './pages/docs/getting-started/azure-functions'
+import GoogleCloudRun from './pages/docs/getting-started/google-cloud-run'
+import SupabaseFunctions from './pages/docs/getting-started/supabase-functions'
+import AliFunctionCompute from './pages/docs/getting-started/ali-function-compute'
+import WebAssemblyWasi from './pages/docs/getting-started/webassembly-wasi'
+import ServiceWorker from './pages/docs/getting-started/service-worker'
+import Nodejs from './pages/docs/getting-started/nodejs'
 import ApiHono from './pages/docs/api/hono'
 import ApiRouting from './pages/docs/api/routing'
 import ApiContext from './pages/docs/api/context'
@@ -26,8 +44,16 @@ import GuideTesting from './pages/docs/guides/testing'
 import GuideValidation from './pages/docs/guides/validation'
 import GuideRpc from './pages/docs/guides/rpc'
 import GuideBestPractices from './pages/docs/guides/best-practices'
+import GuideOthers from './pages/docs/guides/others'
+import GuideExamples from './pages/docs/guides/examples'
 import GuideFaq from './pages/docs/guides/faq'
+import GuideJsxDom from './pages/docs/guides/jsx-dom'
 import HelperCookie from './pages/docs/helpers/cookie'
+import HelperAccepts from './pages/docs/helpers/accepts'
+import HelperAdapter from './pages/docs/helpers/adapter'
+import HelperConnInfo from './pages/docs/helpers/conninfo'
+import HelperProxy from './pages/docs/helpers/proxy'
+import HelperRoute from './pages/docs/helpers/route'
 import HelperHtml from './pages/docs/helpers/html'
 import HelperCss from './pages/docs/helpers/css'
 import HelperFactory from './pages/docs/helpers/factory'
@@ -61,6 +87,24 @@ export const registerRoutes = (app: Hono) => {
   // 快速开始
   app.get('/docs/getting-started/basic', (c) => c.html(<Basic path={c.req.path} />))
   app.get('/docs/getting-started/runtimes', (c) => c.html(<Runtimes path={c.req.path} />))
+  app.get('/docs/getting-started/cloudflare-workers', (c) => c.html(<CloudflareWorkers path={c.req.path} />))
+  app.get('/docs/getting-started/cloudflare-workers-vite', (c) => c.html(<CloudflareWorkersVite path={c.req.path} />))
+  app.get('/docs/getting-started/cloudflare-pages', (c) => c.html(<CloudflarePages path={c.req.path} />))
+  app.get('/docs/getting-started/deno', (c) => c.html(<Deno path={c.req.path} />))
+  app.get('/docs/getting-started/bun', (c) => c.html(<Bun path={c.req.path} />))
+  app.get('/docs/getting-started/fastly', (c) => c.html(<Fastly path={c.req.path} />))
+  app.get('/docs/getting-started/vercel', (c) => c.html(<Vercel path={c.req.path} />))
+  app.get('/docs/getting-started/nextjs', (c) => c.html(<Nextjs path={c.req.path} />))
+  app.get('/docs/getting-started/netlify', (c) => c.html(<Netlify path={c.req.path} />))
+  app.get('/docs/getting-started/aws-lambda', (c) => c.html(<AwsLambda path={c.req.path} />))
+  app.get('/docs/getting-started/lambda-edge', (c) => c.html(<LambdaEdge path={c.req.path} />))
+  app.get('/docs/getting-started/azure-functions', (c) => c.html(<AzureFunctions path={c.req.path} />))
+  app.get('/docs/getting-started/google-cloud-run', (c) => c.html(<GoogleCloudRun path={c.req.path} />))
+  app.get('/docs/getting-started/supabase-functions', (c) => c.html(<SupabaseFunctions path={c.req.path} />))
+  app.get('/docs/getting-started/ali-function-compute', (c) => c.html(<AliFunctionCompute path={c.req.path} />))
+  app.get('/docs/getting-started/webassembly-wasi', (c) => c.html(<WebAssemblyWasi path={c.req.path} />))
+  app.get('/docs/getting-started/service-worker', (c) => c.html(<ServiceWorker path={c.req.path} />))
+  app.get('/docs/getting-started/nodejs', (c) => c.html(<Nodejs path={c.req.path} />))
 
   // API
   app.get('/docs/api/hono', (c) => c.html(<ApiHono path={c.req.path} />))
@@ -79,9 +123,17 @@ export const registerRoutes = (app: Hono) => {
   app.get('/docs/guides/validation', (c) => c.html(<GuideValidation path={c.req.path} />))
   app.get('/docs/guides/rpc', (c) => c.html(<GuideRpc path={c.req.path} />))
   app.get('/docs/guides/best-practices', (c) => c.html(<GuideBestPractices path={c.req.path} />))
+  app.get('/docs/guides/others', (c) => c.html(<GuideOthers path={c.req.path} />))
+  app.get('/docs/guides/examples', (c) => c.html(<GuideExamples path={c.req.path} />))
   app.get('/docs/guides/faq', (c) => c.html(<GuideFaq path={c.req.path} />))
+  app.get('/docs/guides/jsx-dom', (c) => c.html(<GuideJsxDom path={c.req.path} />))
 
   // 帮助器
+  app.get('/docs/helpers/accepts', (c) => c.html(<HelperAccepts path={c.req.path} />))
+  app.get('/docs/helpers/adapter', (c) => c.html(<HelperAdapter path={c.req.path} />))
+  app.get('/docs/helpers/conninfo', (c) => c.html(<HelperConnInfo path={c.req.path} />))
+  app.get('/docs/helpers/proxy', (c) => c.html(<HelperProxy path={c.req.path} />))
+  app.get('/docs/helpers/route', (c) => c.html(<HelperRoute path={c.req.path} />))
   app.get('/docs/helpers/cookie', (c) => c.html(<HelperCookie path={c.req.path} />))
   app.get('/docs/helpers/html', (c) => c.html(<HelperHtml path={c.req.path} />))
   app.get('/docs/helpers/css', (c) => c.html(<HelperCss path={c.req.path} />))
@@ -104,7 +156,6 @@ export const registerRoutes = (app: Hono) => {
   app.get('/docs/intro', (c) => c.redirect('/docs/', 301))
   app.get('/docs/getting-started/install', (c) => c.redirect('/docs/getting-started/basic', 301))
   app.get('/docs/getting-started/first-app', (c) => c.redirect('/docs/getting-started/basic', 301))
-  app.get('/docs/getting-started/cloudflare-workers', (c) => c.redirect('/docs/getting-started/runtimes', 301))
 
   app.notFound((c) =>
     c.html(
