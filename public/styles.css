@@ -251,6 +251,14 @@ a:hover {
 }
 
 .sb-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: none;
+  border: none;
+  font: inherit;
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -258,6 +266,26 @@ a:hover {
   color: var(--text-mute);
   padding: 0 12px;
   margin-bottom: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sb-title:hover {
+  color: var(--text);
+}
+
+.sb-caret {
+  font-size: 10px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.sb-group.collapsed .sb-caret {
+  transform: rotate(-90deg);
+}
+
+.sb-group.collapsed .sb-items {
+  display: none;
 }
 
 .sb-item {
