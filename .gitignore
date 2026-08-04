@@ -1,11 +1,9 @@
 # dependencies (bun install)
 node_modules
 
-# vercel local config
+# vercel local config and build output
 .vercel
-
-# build output for vercel function (esbuild)
-api/index.mjs
+.env*
 
 # output
 out
@@ -19,7 +17,7 @@ coverage
 # logs
 logs
 _.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+report.[0-9]_.[0-9]_.[0-9]_.[0-9].json
 
 # dotenv environment variable files
 .env
@@ -38,6 +36,3 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
-
-.vercel
-.env*

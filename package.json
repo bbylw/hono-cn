@@ -7,7 +7,7 @@
     "dev": "bun run --hot src/index.tsx",
     "start": "bun run src/index.tsx",
     "typecheck": "bunx tsc --noEmit",
-    "build": "esbuild src/vercel.ts --bundle --format=esm --platform=node --target=node20 --outfile=api/index.mjs --jsx=automatic --jsx-import-source=hono/jsx --log-level=warning"
+    "build": "node scripts/build-vercel.mjs"
   },
   "devDependencies": {
     "@types/bun": "latest",
