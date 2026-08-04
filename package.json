@@ -6,15 +6,18 @@
   "scripts": {
     "dev": "bun run --hot src/index.tsx",
     "start": "bun run src/index.tsx",
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "bunx tsc --noEmit",
+    "build": "esbuild src/vercel.ts --bundle --format=esm --platform=node --target=node20 --outfile=api/index.mjs --jsx=automatic --jsx-import-source=hono/jsx --log-level=warning"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "esbuild": "^0.28.1"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.0",
     "hono": "^4.13.0"
   }
 }

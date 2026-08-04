@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { logger } from 'hono/logger'
+import { readFile } from 'node:fs/promises'
 
 import Home from './pages/home'
 import DocsIntro from './pages/docs'
@@ -42,13 +43,13 @@ import ThirdParty from './pages/docs/middleware/third-party'
 import MiddlewareDetail from './pages/docs/middleware/detail'
 import { MIDDLEWARES } from './pages/docs/middleware/data'
 
-const styles = await Bun.file(new URL('./styles.css', import.meta.url)).text()
-
 const app = new Hono()
 
 app.use('*', logger())
 
-app.get('/styles.css', (c) => {
+// 本地开发时由该路由提供样式；部署到 Vercel 时 public/styles.css 作为静态资源优先返回
+app.get('/styles.css', async (c) => {
+  const styles = await readFile(new URL('../public/styles.css', import.meta.url), 'utf-8')
   return c.body(styles, 200, {
     'Content-Type': 'text/css; charset=utf-8',
     'Cache-Control': 'public, max-age=3600',
