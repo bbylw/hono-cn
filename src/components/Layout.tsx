@@ -65,6 +65,14 @@ const appScript = `(function () {
         sidebarEl.classList.remove('open')
       })
     })
+    sidebarEl.querySelectorAll('.sb-title').forEach(function (t) {
+      t.addEventListener('click', function () {
+        var group = t.closest('.sb-group')
+        if (!group) return
+        group.classList.toggle('collapsed')
+        t.setAttribute('aria-expanded', group.classList.contains('collapsed') ? 'false' : 'true')
+      })
+    })
   }
 })()`
 
@@ -118,14 +126,22 @@ export const Layout = ({ title, description, path, children }: LayoutProps) => {
           : (
             <div class="hf-shell">
               <aside class="hf-sidebar" id="sidebar">
-                {SIDEBAR.map((g) => (
-                  <div class="sb-group">
-                    <div class="sb-title">{g.title}</div>
-                    {g.items.map((i) => (
-                      <a class={`sb-item ${i.href === path ? 'active' : ''}`} href={i.href}>{i.label}</a>
-                    ))}
-                  </div>
-                ))}
+                {SIDEBAR.map((g) => {
+                  const open = g.items.some((i) => i.href === path)
+                  return (
+                    <div class={`sb-group${open ? '' : ' collapsed'}`}>
+                      <button class="sb-title" type="button" aria-expanded={open ? 'true' : 'false'}>
+                        <span>{g.title}</span>
+                        <span class="sb-caret" aria-hidden="true">▾</span>
+                      </button>
+                      <div class="sb-items">
+                        {g.items.map((i) => (
+                          <a class={`sb-item ${i.href === path ? 'active' : ''}`} href={i.href}>{i.label}</a>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
               </aside>
               <main class="hf-main">
                 <div class="hf-content">{children}</div>
