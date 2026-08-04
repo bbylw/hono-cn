@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { registerRoutes } from './app'
+import { registerRoutes } from './src/app'
 
 const app = new Hono()
 
