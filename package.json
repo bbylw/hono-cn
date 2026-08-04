@@ -4,20 +4,21 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun run --hot src/index.tsx",
-    "start": "bun run src/index.tsx",
-    "typecheck": "bunx tsc --noEmit",
-    "build": "node scripts/build-vercel.mjs"
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "bunx tsc --noEmit"
   },
   "devDependencies": {
+    "@hono/vite-build": "^1.11.1",
+    "@hono/vite-dev-server": "^0.26.1",
     "@types/bun": "latest",
-    "esbuild": "^0.28.1"
+    "vite": "^8.2.0"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.0",
+    "@hono/node-server": "1.19.17",
     "hono": "^4.13.0"
   }
 }
