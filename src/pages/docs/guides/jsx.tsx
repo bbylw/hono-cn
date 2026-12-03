@@ -125,6 +125,15 @@ const List = () => (
 })`}
       />
 
+      <H2>URL 属性</H2>
+      <P>
+        属性值会被转义，但 URL 不会被校验。<code>href</code>、<code>src</code>、<code>action</code>{' '}
+        或 <code>formAction</code> 中的 <code>javascript:alert(1)</code> 这类值会原样渲染。
+      </P>
+      <Callout type="warning">
+        <P>如果 URL 来自用户输入，请在把它传给属性之前检查其协议（scheme）。</P>
+      </Callout>
+
       <H2>记忆化（memo）</H2>
       <P>用 <code>memo</code> 记忆化计算过的字符串，以优化组件：</P>
       <Code

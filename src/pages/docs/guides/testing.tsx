@@ -15,6 +15,20 @@ const Page = ({ path }: { path: string }) => {
         这意味着你可以用任意测试框架（Vitest、Jest、Bun test 等）轻松地测试它。
       </P>
 
+      <Callout type="tip">
+        <P>
+          Cloudflare 推荐在 Cloudflare Workers 项目中使用 Vitest 配合{' '}
+          <a href="https://www.npmjs.com/package/@cloudflare/vitest-plugin">
+            @cloudflare/vitest-plugin
+          </a>
+          。详情请参阅 Cloudflare Workers 文档中的{' '}
+          <a href="https://developers.cloudflare.com/workers/testing/vitest-integration/">
+            Vitest 集成
+          </a>
+          。
+        </P>
+      </Callout>
+
       <H2>使用 app.request() 测试</H2>
       <P>最简单的方式是使用 <code>app.request()</code> 方法直接发送请求：</P>
       <Code

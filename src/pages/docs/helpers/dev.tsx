@@ -29,15 +29,29 @@ app.get('/', (c) => c.text('Home'))
 app.post('/posts', (c) => c.text('Created'))
 app.get('/posts/:id', (c) => c.text('Post'))
 
-showRoutes(app)`}
+showRoutes(app, {
+  verbose: true,
+})`}
       />
       <P>控制台输出：</P>
       <Code
         lang="text"
         file="输出"
-        code={`GET  /
-POST /posts
-GET  /posts/:id`}
+        code={`GET   /
+        [handler]
+POST  /posts
+        [handler]
+GET   /posts/:id
+        [handler]`}
+      />
+
+      <H2>选项</H2>
+      <Code
+        lang="ts"
+        code={`showRoutes(app, {
+  verbose: true, // 同时显示处理器等详细信息
+  colorize: false, // 关闭彩色输出
+})`}
       />
 
       <H2>inspectRoutes()</H2>

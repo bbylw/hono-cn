@@ -56,6 +56,7 @@ app.get('/api/data', (c) => c.text('数据已受保护'))`,
   }),
   (c) => c.text('上传成功')
 )`,
+    note: '先使用请求的 Content-Length；未设置时会流式读取请求体，超过 maxSize 时调用 onError。maxSize 是必填项，没有默认值。在 Bun 上如需接收大于 Bun.serve 默认上限（128MiB）的请求，还要同步调大 maxRequestBodySize。',
   },
   {
     slug: 'cache',
@@ -72,6 +73,7 @@ app.get('/api/data', (c) => c.text('数据已受保护'))`,
   }),
   (c) => c.text('缓存的内容')
 )`,
+    note: '缓存由所有客户端共享。按用户区分响应时请设置 vary: "Cookie"，或对个人化响应使用 Cache-Control: private / no-store。若希望缓存命中时对 If-None-Match 返回 304，请把 etag() 注册在 cache() 之前。Deno 环境需要设置 wait: true。',
   },
   {
     slug: 'combine',
@@ -165,7 +167,7 @@ app.use(
     example: `app.use(etag())
 
 app.get('/', (c) => c.text('带 ETag 的响应'))`,
-    note: '默认使用弱校验，可用 weak: false 开启强校验。',
+    note: '默认使用强校验；设置 weak: true 时会在 ETag 前加上 W/ 前缀。可用 retainedHeaders 配合 RETAINED_304_HEADERS 控制 304 响应保留哪些请求头。',
   },
   {
     slug: 'ip-restriction',
@@ -231,6 +233,11 @@ app.get('/', (c) => c.render(<h1>你好，Hono！</h1>))`,
   '/admin/*',
   jwt({
     secret: 'my-secret-key',
+    alg: 'HS256',
+    verification: {
+      iss: 'my-trusted-issuer',
+      aud: 'my-api',
+    },
   })
 )
 
@@ -238,7 +245,7 @@ app.get('/admin', (c) => {
   const payload = c.get('jwtPayload') // 令牌的 payload
   return c.json({ ok: true, user: payload.sub })
 })`,
-    note: '验证失败时抛出 401 HTTPException，并携带 WWW-Authenticate 头。',
+    note: 'alg 是必填项，请显式指定校验算法。verification 可校验 iss、aud、nbf、iat、exp 等声明；typ 选项用于限定令牌类型（例如 OAuth 2.0 访问令牌的 at+jwt），设置后带有其他 typ 的令牌会被拒绝。验证失败时抛出 401 HTTPException，并携带 WWW-Authenticate 头。',
   },
   {
     slug: 'logger',
@@ -266,7 +273,11 @@ app.get('/', (c) => c.text('Hello!'))`,
   })
 )
 
-app.get('/', (c) => c.text(\`检测到的语言：\${c.req.query('lang') ?? 'zh'}\`))`,
+app.get('/', (c) => {
+  const lang = c.get('language') // 检测到的语言
+  return c.text(\`检测到的语言：\${lang}\`)
+})`,
+    note: '默认按 querystring、cookie、header 的顺序检测（可用 order 调整），并把结果缓存到 cookie。fallbackLanguage 必须包含在 supportedLanguages 中；当检测到的代码不在支持列表时，会逐级截断子标签匹配（如 zh-Hant-CN → zh-Hant → zh）。',
   },
   {
     slug: 'method-not-allowed',
@@ -287,10 +298,36 @@ app.get('/posts', (c) => c.text('GET /posts'))
     description:
       '允许客户端通过请求头或表单字段覆盖 HTTP 方法，常用于在只支持 GET/POST 的环境中使用 PUT/DELETE。',
     import: "import { methodOverride } from 'hono/method-override'",
-    example: `app.use(methodOverride({ app }))
+    example: `// 默认读取表单中的 _method 字段
+app.use('/posts', methodOverride({ app }))
 
-// 通过 X-HTTP-Method-Override: PUT 请求头覆盖方法
-// 或通过表单字段 _method=PUT`,
+app.delete('/posts', (c) => c.text('已删除'))
+
+// 也可以改用请求头或查询参数（取值为字符串）
+app.use(
+  '/posts',
+  methodOverride({ app, header: 'X-METHOD-OVERRIDE' })
+)
+app.use('/posts', methodOverride({ app, query: '_method' }))`,
+    note: 'form 选项可自定义表单字段名，默认是 _method。覆盖到 GET 或 HEAD 时会丢弃请求体。',
+  },
+  {
+    slug: 'mount',
+    label: 'Mount',
+    href: '/docs/middleware/mount',
+    description:
+      '把使用其他框架（或另一个 Hono 实例）的应用挂载到当前应用中，替代已废弃的 app.mount()。',
+    import: "import { mount } from 'hono/mount'",
+    example: `import { Router as IttyRouter } from 'itty-router'
+import { Hono } from 'hono'
+import { mount } from 'hono/mount'
+
+const ittyRouter = IttyRouter()
+ittyRouter.get('/hello', () => new Response('Hello from itty-router'))
+
+const app = new Hono()
+app.all('/itty-router/*', mount(ittyRouter.handle))`,
+    note: '通过 app.all() 注册，路径需以 /* 结尾。默认会从 URL 中去掉匹配到的路径前缀，并以 handler(request, c.env, c.executionCtx) 调用被挂载的应用；可用 optionHandler 自定义传入参数，用 replaceRequest 控制传入的 Request（设为 false 表示原样传入）。',
   },
   {
     slug: 'pretty-json',
@@ -318,7 +355,7 @@ app.get('/', (c) => {
   const id = c.get('requestId')
   return c.json({ requestId: id })
 })`,
-    note: '生成方式默认为 crypto.randomUUID()。',
+    note: '生成方式默认为 crypto.randomUUID()（Node.js 20 及以上；@hono/node-server 会自动提供全局 crypto）。若请求已携带默认的 X-Request-Id 请求头，中间件会沿用该值，也可用 generator 自定义生成方式。',
   },
   {
     slug: 'secure-headers',
@@ -330,7 +367,7 @@ app.get('/', (c) => {
     example: `app.use(secureHeaders())
 
 app.get('/', (c) => c.text('安全头已添加'))`,
-    note: '开箱即用，可自定义 Content-Security-Policy 等头。',
+    note: '可用 overwrite: false 保留处理器已经设置的请求头；配合 NONCE 或自定义生成函数可在 CSP 中使用 nonce；permissionsPolicy 用于配置 Permissions-Policy。',
   },
   {
     slug: 'timeout',
@@ -341,10 +378,12 @@ app.get('/', (c) => c.text('安全头已添加'))`,
     import: "import { timeout } from 'hono/timeout'",
     example: `app.use(
   '/slow/*',
-  timeout(5000, (c) => {
-    return c.text('处理超时！', 504)
-  })
+  timeout(
+    5000,
+    () => new HTTPException(504, { message: 'Gateway Timeout' })
+  )
 )`,
+    note: '第二个参数可以是异常工厂函数或 HTTPException 实例；建议使用工厂函数，避免复用创建时捕获的错误堆栈。超时中间件不能与流式响应一起使用，需要在流内部用 setTimeout 与 stream.close 自行计时关闭。',
   },
   {
     slug: 'timing',
