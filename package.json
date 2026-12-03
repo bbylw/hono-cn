@@ -9,7 +9,6 @@
     "hono": "^4.13.23"
   },
   "devDependencies": {
-    "@types/bun": "latest",
     "typescript": "^7.0.2"
   }
 }
