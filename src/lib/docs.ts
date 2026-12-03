@@ -42,6 +42,7 @@ export const SIDEBAR: DocGroup[] = [
       { href: '/docs/getting-started/google-cloud-run', label: 'Google Cloud Run' },
       { href: '/docs/getting-started/supabase-functions', label: 'Supabase Functions' },
       { href: '/docs/getting-started/ali-function-compute', label: 'Ali Function Compute' },
+      { href: '/docs/getting-started/cloudbase', label: 'Tencent CloudBase' },
       { href: '/docs/getting-started/webassembly-wasi', label: 'WebAssembly（WASI）' },
       { href: '/docs/getting-started/service-worker', label: 'Service Worker' },
       { href: '/docs/getting-started/nodejs', label: 'Node.js' },

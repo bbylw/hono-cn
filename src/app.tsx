@@ -27,6 +27,7 @@ import AzureFunctions from './pages/docs/getting-started/azure-functions'
 import GoogleCloudRun from './pages/docs/getting-started/google-cloud-run'
 import SupabaseFunctions from './pages/docs/getting-started/supabase-functions'
 import AliFunctionCompute from './pages/docs/getting-started/ali-function-compute'
+import Cloudbase from './pages/docs/getting-started/cloudbase'
 import WebAssemblyWasi from './pages/docs/getting-started/webassembly-wasi'
 import ServiceWorker from './pages/docs/getting-started/service-worker'
 import Nodejs from './pages/docs/getting-started/nodejs'
@@ -102,6 +103,7 @@ export const registerRoutes = (app: Hono) => {
   app.get('/docs/getting-started/google-cloud-run', (c) => c.html(<GoogleCloudRun path={c.req.path} />))
   app.get('/docs/getting-started/supabase-functions', (c) => c.html(<SupabaseFunctions path={c.req.path} />))
   app.get('/docs/getting-started/ali-function-compute', (c) => c.html(<AliFunctionCompute path={c.req.path} />))
+  app.get('/docs/getting-started/cloudbase', (c) => c.html(<Cloudbase path={c.req.path} />))
   app.get('/docs/getting-started/webassembly-wasi', (c) => c.html(<WebAssemblyWasi path={c.req.path} />))
   app.get('/docs/getting-started/service-worker', (c) => c.html(<ServiceWorker path={c.req.path} />))
   app.get('/docs/getting-started/nodejs', (c) => c.html(<Nodejs path={c.req.path} />))

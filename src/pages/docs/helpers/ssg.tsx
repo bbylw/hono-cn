@@ -72,6 +72,34 @@ await toSSG(app, {
 })`}
       />
 
+      <H2>插件</H2>
+      <P>
+        <code>toSSG</code> 默认使用 <code>defaultPlugin</code>，它会跳过非 200 状态的响应
+        （如重定向、错误或 404），避免为失败的响应生成文件。
+      </P>
+      <Code
+        lang="ts"
+        code={`import { toSSG, defaultPlugin } from 'hono/ssg'
+
+// 未指定插件时会自动应用 defaultPlugin
+toSSG(app, fs)
+
+// 等价于：
+toSSG(app, fs, { plugins: [defaultPlugin()] })`}
+      />
+      <P>
+        一旦指定自定义插件，<code>defaultPlugin</code> 就不会自动包含，需要显式加入。
+        例如把重定向生成 HTML 页面的 <code>redirectPlugin</code> 放在它前面：
+      </P>
+      <Code
+        lang="ts"
+        code={`import { toSSG, redirectPlugin, defaultPlugin } from 'hono/ssg'
+
+toSSG(app, fs, {
+  plugins: [redirectPlugin(), defaultPlugin()],
+})`}
+      />
+
       <H2>常用选项</H2>
       <Code
         lang="ts"

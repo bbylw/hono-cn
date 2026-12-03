@@ -21,6 +21,7 @@ app.get('/', (c) => c.text('GET /'))
 app.post('/', (c) => c.text('POST /'))
 app.put('/', (c) => c.text('PUT /'))
 app.delete('/', (c) => c.text('DELETE /'))
+app.query('/', (c) => c.text('QUERY /'))
 
 // 通配符
 app.get('/wild/*/card', (c) => {
@@ -117,6 +118,11 @@ book.post('/', (c) => c.text('Create Book')) // POST /book
 const app = new Hono()
 app.route('/book', book)`}
       />
+      <P>
+        <code>route()</code> 的第一个参数是路径。路径中的 <code>*</code> 只匹配一个路径段，
+        因此 <code>app.route('/book/*', book)</code> 会把路由放在{' '}
+        <code>/book/&lt;任意段&gt;/</code> 下，而不是 <code>/book</code> 下。
+      </P>
 
       <H2>不改变基路径的分组</H2>
       <Code
@@ -151,6 +157,29 @@ api.get('/book', (c) => c.text('List Books')) // GET /api/book`}
 app.get('/www1.example.com/hello', (c) => c.text('hello www1'))
 app.get('/www2.example.com/hello', (c) => c.text('hello www2'))`}
       />
+
+      <H2>基于 host 请求头的路由</H2>
+      <P>
+        在 Hono 构造函数中设置 <code>getPath()</code>，也可以根据 <code>host</code>{' '}
+        请求头的值进行路由：
+      </P>
+      <Code
+        lang="ts"
+        code={`const app = new Hono({
+  getPath: (req) =>
+    '/' +
+    req.headers.get('host') +
+    req.url.replace(/^https?:\\/\\/[^/]+(\\/[^?]*).*/, '\$1'),
+})
+
+app.get('/www1.example.com/hello', (c) => c.text('hello www1'))
+
+// 下面的请求会命中上面的路由：
+// new Request('http://www1.example.com/hello', {
+//   headers: { host: 'www1.example.com' },
+// })`}
+      />
+      <P>借此还可以根据 <code>User-Agent</code> 请求头等条件改变路由结果。</P>
 
       <H2>路由优先级</H2>
       <P>处理器或中间件会按照注册顺序执行：</P>
