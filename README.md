@@ -17,7 +17,6 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/honojs/hono)](https://github.com/honojs/hono/commits/main)
 [![codecov](https://codecov.io/github/honojs/hono/graph/badge.svg)](https://codecov.io/github/honojs/hono)
 [![Discord badge](https://img.shields.io/discord/1011308539819597844?label=Discord&logo=Discord)](https://discord.gg/KMh2eNSdxV)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/honojs/hono)
 
 Hono —— _**在日语中意为「火焰」🔥**_ —— 是一个构建于 Web 标准之上的小巧、简单且 ultrafast（极致快速）的 Web 框架。它可以在任何 JavaScript 运行时上运行：Cloudflare Workers、Fastly Compute、Deno、Bun、Vercel、AWS Lambda、Lambda@Edge 以及 Node.js。
 
@@ -63,10 +62,10 @@ npm create hono@latest
 欢迎贡献！你可以通过以下方式参与贡献：
 
 - 提交 Issue - 提出新功能建议。报告 Bug。
-- 提交 Pull Request - 修复 Bug 或错别字。重构代码。
-- 创建第三方中间件 - 参见下方说明。
+- 构建中间件与库 - 壮大 Hono 生态。
 - 分享 - 在博客、X 等平台分享你的想法。
-- 构建你的应用 - 欢迎尝试使用 Hono。
+- 赞助 - 通过 GitHub Sponsors 支持维护者：[@yusukebe](https://github.com/sponsors/yusukebe) 与 [@usualoma](https://github.com/sponsors/usualoma)。
+- 开发你的应用 - 欢迎尝试使用 Hono。
 
 更多详情，请参阅 [docs/CONTRIBUTING.md](https://github.com/honojs/hono/blob/main/docs/CONTRIBUTING.md)。
 
