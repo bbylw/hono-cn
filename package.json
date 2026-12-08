@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vercel dev",
     "typecheck": "bunx tsc --noEmit",
-    "build": "bun build ./index.ts --target node --outdir dist"
+    "build:check": "bun build ./index.ts --target node --format cjs --outdir dist"
   },
   "dependencies": {
     "hono": "^5.0.0"
