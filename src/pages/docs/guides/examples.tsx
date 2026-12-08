@@ -1,5 +1,5 @@
-import { DocPage, findPrevNext } from '../../../components/Layout.js'
-import { P } from '../../../components/ui.js'
+import { DocPage, findPrevNext } from '../../../components/Layout'
+import { P } from '../../../components/ui'
 
 const Page = ({ path }: { path: string }) => {
   const nav = findPrevNext(path)

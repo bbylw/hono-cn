@@ -3,8 +3,8 @@
     // Environment setup & latest features
     "lib": ["ESNext"],
     "target": "ESNext",
-    // Vercel 以 ESM 加载函数（package.json type:module），
-    // ESNext 保证输出 ESM，相对导入显式带 .js 扩展名供 Node 解析
+    // 源码保持无扩展名 TS 导入，由 Bun 在构建阶段解析并打包；
+    // ESNext 保证产物为 ESM，与 package.json type:module 一致
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",

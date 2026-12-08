@@ -1,6 +1,6 @@
 import { html } from 'hono/html'
-import { Layout } from '../components/Layout.js'
-import { Code } from '../components/ui.js'
+import { Layout } from '../components/Layout'
+import { Code } from '../components/ui'
 
 const RUNTIMES = [
   'Cloudflare Workers',

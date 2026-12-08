@@ -1,5 +1,5 @@
-import { SIDEBAR } from '../lib/docs.js'
-import type { DocItem } from '../lib/docs.js'
+import { SIDEBAR } from '../lib/docs'
+import type { DocItem } from '../lib/docs'
 
 const VERSION = '5.0.0'
 

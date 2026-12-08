@@ -1,6 +1,6 @@
-import { DocPage, findPrevNext } from '../../../components/Layout.js'
-import { P, Callout, H2, Code } from '../../../components/ui.js'
-import type { MiddlewareDoc } from './data.js'
+import { DocPage, findPrevNext } from '../../../components/Layout'
+import { P, Callout, H2, Code } from '../../../components/ui'
+import type { MiddlewareDoc } from './data'
 
 const Page = ({ path, doc }: { path: string; doc: MiddlewareDoc }) => {
   const nav = findPrevNext(path)
