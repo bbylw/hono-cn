@@ -78,6 +78,7 @@ const Page = ({ path }: { path: string }) => {
         items={[
           <a href="https://docs.apitally.io/frameworks/hono">Apitally（API 监控与分析）</a>,
           <a href="https://auditstream.dev/docs/typescript/http/">Auditstream（数据库审计追踪上下文）</a>,
+          <a href="https://docs.flarelog.dev/frameworks/hono">FlareLog（错误追踪与日志）</a>,
           <a href="https://www.highlight.io/docs/getting-started/backend-sdk/js/hono">Highlight.io</a>,
           <a href="https://logtape.org/manual/integrations#hono">LogTape（日志）</a>,
           <a href="https://github.com/honojs/middleware/tree/main/packages/otel">OpenTelemetry</a>,
@@ -146,6 +147,7 @@ const Page = ({ path }: { path: string }) => {
           <a href="https://js.idempot.dev">idempot-js</a>,
           <a href="https://github.com/dswbx/jsonv-ts">jsonv-ts（验证器、OpenAPI、MCP）</a>,
           <a href="https://github.com/honojs/middleware/tree/main/packages/mcp">MCP</a>,
+          <a href="https://paymos.io/docs/webhooks">Paymos（加密支付 webhook 与 API 客户端）</a>,
           <a href="https://github.com/ronin-co/hono-client">RONIN（数据库）</a>,
           <a href="https://github.com/honojs/middleware/tree/main/packages/session">Session</a>,
           <a href="https://github.com/rejifald/StitchAPI/tree/main/packages/hono">StitchAPI（类型安全的 API 调用 + SSE）</a>,

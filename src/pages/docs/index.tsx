@@ -34,15 +34,21 @@ export default app`}
               code={`npm create hono@latest`}
             />
 
+            <P>
+              项目会自带 <code>AGENTS.md</code> 与{' '}
+              <a href="/docs/agents/cli">Hono CLI</a>，你的编码智能体可以直接开始工作。请参阅{' '}
+              <a href="/docs/agents/">面向编码智能体的 Hono</a>。
+            </P>
+
             <H2>特性</H2>
             <Table
               head={['特性', '说明']}
               rows={[
                 ['🚀 极致快速', '路由器 RegExpRouter 真的非常快。不使用线性循环。快。'],
-                ['🪶 轻量级', 'hono/tiny 预设体积小于 12kB。Hono 零依赖，仅使用 Web 标准 API。'],
+                ['🪶 轻量级', 'hono/tiny 预设体积小于 14kB。Hono 零依赖，仅使用 Web 标准 API。'],
                 ['🌍 多运行时', '可运行于 Cloudflare Workers、Fastly Compute、Deno、Bun、AWS Lambda、Lambda@Edge 或 Node.js。同一份代码可在所有平台上运行。'],
                 ['🔋 开箱即用', 'Hono 内置中间件、自定义中间件以及第三方中间件。功能齐全。'],
-                ['😃 愉悦的开发体验', '超级简洁的 API。一流的 TypeScript 支持。如今，我们已拥有「类型（Types）」。'],
+                ['😃 愉悦的开发体验', '超级简洁的 API 与一流的 TypeScript 支持。使用 create-hono 创建项目后，编码智能体即可直接开工。'],
               ]}
             />
 
@@ -61,9 +67,8 @@ export default app`}
 
             <H2>迁移指南</H2>
             <P>
-              从旧版本升级的迁移指南可在{' '}
-              <a href="https://github.com/honojs/hono/blob/main/docs/MIGRATION.md">MIGRATION.md</a>{' '}
-              查阅。
+              从 Hono v4 升级到 v5，请阅读{' '}
+              <a href="/docs/guides/migrating-to-v5">迁移到 v5</a>。
             </P>
 
             <H2>交流与贡献</H2>

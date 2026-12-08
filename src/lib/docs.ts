@@ -49,6 +49,13 @@ export const SIDEBAR: DocGroup[] = [
     ],
   },
   {
+    title: '智能体',
+    items: [
+      { href: '/docs/agents/', label: '面向编码智能体的 Hono' },
+      { href: '/docs/agents/cli', label: 'Hono CLI' },
+    ],
+  },
+  {
     title: 'API 参考',
     items: [
       { href: '/docs/api/hono', label: 'App（Hono 实例）' },
@@ -67,6 +74,7 @@ export const SIDEBAR: DocGroup[] = [
       { href: '/docs/guides/helpers', label: '帮助器（Helpers）' },
       { href: '/docs/guides/jsx', label: 'JSX' },
       { href: '/docs/guides/jsx-dom', label: '客户端组件' },
+      { href: '/docs/guides/jsx-signal', label: 'Signals' },
       { href: '/docs/guides/testing', label: '测试' },
       { href: '/docs/guides/validation', label: '验证' },
       { href: '/docs/guides/rpc', label: 'RPC' },
@@ -74,6 +82,7 @@ export const SIDEBAR: DocGroup[] = [
       { href: '/docs/guides/others', label: '其他' },
       { href: '/docs/guides/examples', label: '示例' },
       { href: '/docs/guides/faq', label: '常见问题' },
+      { href: '/docs/guides/migrating-to-v5', label: '迁移到 v5' },
     ],
   },
   {
@@ -86,6 +95,7 @@ export const SIDEBAR: DocGroup[] = [
       { href: '/docs/helpers/css', label: 'CSS' },
       { href: '/docs/helpers/dev', label: '开发' },
       { href: '/docs/helpers/factory', label: 'Factory' },
+      { href: '/docs/helpers/handler', label: 'Handler' },
       { href: '/docs/helpers/html', label: 'html' },
       { href: '/docs/helpers/jwt', label: 'JWT' },
       { href: '/docs/helpers/proxy', label: 'Proxy' },

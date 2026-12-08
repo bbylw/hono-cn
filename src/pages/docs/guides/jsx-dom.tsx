@@ -1,5 +1,5 @@
 import { DocPage, findPrevNext } from '../../../components/Layout'
-import { P, H2, H3, Code, List } from '../../../components/ui'
+import { P, H2, H3, Code, List, Callout } from '../../../components/ui'
 
 const Page = ({ path }: { path: string }) => {
   const nav = findPrevNext(path)
@@ -63,6 +63,14 @@ render(<App />, root)`}
       </P>
 
       <H2>与 React 兼容的 Hooks</H2>
+      <Callout type="tip">
+        <P>
+          对于新代码，请尽可能使用 <a href="/docs/guides/jsx-signal">Signals</a>。从 v5
+          开始，我们不再为 Hooks 添加新功能，而信号可以替代的 Hook（例如 <code>useState()</code>）
+          未来可能会被废弃。请参阅{' '}
+          <a href="https://github.com/honojs/hono/issues/5706">相关讨论</a>。
+        </P>
+      </Callout>
       <P>
         hono/jsx/dom 提供了与 React 兼容或部分兼容的 Hooks。你可以通过{' '}
         <a href="https://react.dev/reference/react/hooks">React 文档</a> 来了解这些 API。

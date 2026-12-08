@@ -7,19 +7,24 @@ const Page = ({ path }: { path: string }) => {
     <DocPage
       title="Factory"
       path={path}
-      lead="Factory 帮助器提供了创建 Hono 组件（如中间件）的有用函数，让 TypeScript 类型的设置变得轻松。"
+      lead="Factory 帮助器提供 createFactory()，用一个 Env 类型创建 Hono 的应用、处理器与中间件。"
       {...nav}
     >
       <P>
-        Factory 帮助器提供了创建 Hono 组件（如中间件）的有用函数。
-        有时正确设置 TypeScript 类型比较困难，但使用这个帮助器就会变得简单。
+        Factory 帮助器提供 <code>createFactory()</code>，它用一个 <code>Env</code>{' '}
+        类型创建 Hono 的组件，例如应用、处理器与中间件。
+      </P>
+      <P>
+        如果不想使用 factory 来定义处理器或中间件，请使用{' '}
+        <a href="/docs/helpers/handler">Handler 帮助器</a>中的 <code>defineHandler()</code> 与{' '}
+        <code>defineMiddleware()</code>。
       </P>
 
       <H2>导入</H2>
       <Code
         lang="ts"
         code={`import { Hono } from 'hono'
-import { createFactory, createMiddleware } from 'hono/factory'`}
+import { createFactory } from 'hono/factory'`}
       />
 
       <H2>createFactory()</H2>
@@ -42,52 +47,59 @@ const factory = createFactory()`}
 const factory = createFactory<Env>()`}
       />
 
-      <H2>createMiddleware()</H2>
-      <P><code>createMiddleware()</code> 是 <code>factory.createMiddleware()</code> 的简写，用于创建自定义中间件：</P>
-      <Code
-        lang="ts"
-        code={`const messageMiddleware = createMiddleware(async (c, next) => {
-  await next()
-  c.res.headers.set('X-Message', 'Good morning!')
-})`}
-      />
-      <P>提示：如果你想传入一个类似 <code>message</code> 的参数，可以把它做成函数：</P>
-      <Code
-        lang="ts"
-        code={`const messageMiddleware = (message: string) => {
-  return createMiddleware(async (c, next) => {
-    await next()
-    c.res.headers.set('X-Message', message)
-  })
-}
-
-app.use(messageMiddleware('Good evening!'))`}
-      />
-
-      <H2>createHandlers()</H2>
+      <H3>选项</H3>
+      <H3>defaultAppOptions：<code>HonoOptions</code>（可选）</H3>
       <P>
-        <code>createHandlers()</code> 有助于在 <code>app.get('/')</code> 之外的其他位置定义处理器：
+        传给由 <code>createApp()</code> 创建的 Hono 应用的默认选项。
       </P>
       <Code
         lang="ts"
-        code={`import { createFactory } from 'hono/factory'
-import { logger } from 'hono/logger'
-
-const factory = createFactory()
-
-const middleware = factory.createMiddleware(async (c, next) => {
-  c.set('foo', 'bar')
-  await next()
+        code={`const factory = createFactory({
+  defaultAppOptions: { strict: false },
 })
 
-const handlers = factory.createHandlers(logger(), middleware, (c) => {
-  return c.json(c.var.foo)
-})
-
-app.get('/api', ...handlers)`}
+const app = factory.createApp() // 应用了 \`strict: false\``}
       />
 
-      <H2>createApp()</H2>
+      <H2>factory.defineHandler()</H2>
+      <P>
+        <code>factory.defineHandler()</code> 是带有 factory 的 <code>Env</code> 的{' '}
+        <code>defineHandler()</code>。
+        <a href="/docs/helpers/handler#definehandler">
+          <code>defineHandler()</code>
+        </a>{' '}
+        中的一切内容都适用。
+      </P>
+      <Code
+        lang="ts"
+        code={`const factory = createFactory<Env>()
+
+const getUser = factory.defineHandler((c) => {
+  return c.get('foo') // \`string\`
+})
+
+app.get('/users/:id', getUser)`}
+      />
+
+      <H2>factory.defineMiddleware()</H2>
+      <P>
+        <code>factory.defineMiddleware()</code> 是带有 factory 的 <code>Env</code> 的{' '}
+        <a href="/docs/helpers/handler#definemiddleware">
+          <code>defineMiddleware()</code>
+        </a>
+        。
+      </P>
+      <Code
+        lang="ts"
+        code={`const factory = createFactory<Env>()
+
+const middleware = factory.defineMiddleware(async (c, next) => {
+  c.set('foo', 'bar')
+  await next()
+})`}
+      />
+
+      <H2>factory.createApp()</H2>
       <P>
         <code>createApp()</code> 帮助你创建具有正确类型的 Hono 实例。
         如果把它与 <code>createFactory()</code> 一起使用，可以避免 <code>Env</code> 类型的重复定义。
@@ -95,7 +107,7 @@ app.get('/api', ...handlers)`}
       <P>如果应用是这样写的，需要在两个地方设置 <code>Env</code>：</P>
       <Code
         lang="ts"
-        code={`import { createMiddleware } from 'hono/factory'
+        code={`import { defineMiddleware } from 'hono/handler'
 
 type Env = {
   Variables: {
@@ -106,8 +118,8 @@ type Env = {
 // 1. 给 new Hono() 设置 Env
 const app = new Hono<Env>()
 
-// 2. 给 createMiddleware() 设置 Env
-const mw = createMiddleware<Env>(async (c, next) => {
+// 2. 给 defineMiddleware() 设置 Env
+const mw = defineMiddleware<Env>(async (c, next) => {
   await next()
 })
 
@@ -118,21 +130,21 @@ app.use(mw)`}
         lang="ts"
         code={`import { createFactory } from 'hono/factory'
 
+// ...
+
 // 在 createFactory() 中设置 Env
 const factory = createFactory<Env>()
 
 const app = factory.createApp()
 
-// factory 也有 createMiddleware()
-const mw = factory.createMiddleware(async (c, next) => {
+// factory 也有 defineMiddleware()
+const mw = factory.defineMiddleware(async (c, next) => {
   await next()
 })`}
       />
-
-      <H2>initApp 选项</H2>
       <P>
         <code>createFactory()</code> 可以接收 <code>initApp</code> 选项，用于初始化由{' '}
-        <code>createApp()</code> 创建的应用：
+        <code>createApp()</code> 创建的应用。下面是一个使用该选项的示例：
       </P>
       <Code
         lang="ts"
@@ -167,6 +179,56 @@ app.post('/posts', (c) => {
   c.var.db.insert()
   // ...
 })`}
+      />
+
+      <H2>createMiddleware()</H2>
+      <Callout type="warning">
+        <P>
+          <strong><code>createMiddleware()</code> 已废弃。</strong>请改用{' '}
+          <code>hono/handler</code> 中的{' '}
+          <a href="/docs/helpers/handler#definemiddleware">
+            <code>defineMiddleware()</code>
+          </a>
+          。它们是同一个函数的新名称，<code>factory.createMiddleware()</code> 对应{' '}
+          <code>factory.defineMiddleware()</code>。
+        </P>
+      </Callout>
+      <Code
+        lang="ts"
+        code={`// 之前
+const mw = createMiddleware(async (c, next) => {
+  await next()
+})
+
+// 之后
+const mw = defineMiddleware(async (c, next) => {
+  await next()
+})`}
+      />
+
+      <H2>factory.createHandlers()</H2>
+      <Callout type="warning">
+        <P>
+          <strong><code>factory.createHandlers()</code> 已废弃。</strong>请改用{' '}
+          <a href="/docs/helpers/handler#definehandler">
+            <code>defineHandler()</code>
+          </a>
+          ，并把中间件放在处理器之前传入。
+        </P>
+      </Callout>
+      <Code
+        lang="ts"
+        code={`// 之前
+const handlers = factory.createHandlers(logger(), middleware, (c) => {
+  return c.json(c.var.foo)
+})
+app.get('/api', ...handlers)
+
+// 之后
+const handler = factory.defineHandler(logger(), middleware, (c) => {
+  return c.json(c.var.foo)
+})
+app.get('/api', handler)`}
       />
     </DocPage>
   )

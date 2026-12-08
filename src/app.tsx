@@ -3,6 +3,8 @@ import { logger } from 'hono/logger'
 
 import Home from './pages/home'
 import DocsIntro from './pages/docs'
+import AgentsIndex from './pages/docs/agents'
+import AgentsCli from './pages/docs/agents/cli'
 import Motivation from './pages/docs/concepts/motivation'
 import Routers from './pages/docs/concepts/routers'
 import Benchmarks from './pages/docs/concepts/benchmarks'
@@ -49,6 +51,8 @@ import GuideOthers from './pages/docs/guides/others'
 import GuideExamples from './pages/docs/guides/examples'
 import GuideFaq from './pages/docs/guides/faq'
 import GuideJsxDom from './pages/docs/guides/jsx-dom'
+import GuideJsxSignal from './pages/docs/guides/jsx-signal'
+import GuideMigratingToV5 from './pages/docs/guides/migrating-to-v5'
 import HelperCookie from './pages/docs/helpers/cookie'
 import HelperAccepts from './pages/docs/helpers/accepts'
 import HelperAdapter from './pages/docs/helpers/adapter'
@@ -58,6 +62,7 @@ import HelperRoute from './pages/docs/helpers/route'
 import HelperHtml from './pages/docs/helpers/html'
 import HelperCss from './pages/docs/helpers/css'
 import HelperFactory from './pages/docs/helpers/factory'
+import HelperHandler from './pages/docs/helpers/handler'
 import HelperJwt from './pages/docs/helpers/jwt'
 import HelperSsg from './pages/docs/helpers/ssg'
 import HelperStreaming from './pages/docs/helpers/streaming'
@@ -75,6 +80,10 @@ export const registerRoutes = (app: Hono) => {
   app.get('/', (c) => c.html(<Home path="/" />))
 
   app.get('/docs/', (c) => c.html(<DocsIntro path="/docs/" />))
+
+  // 智能体
+  app.get('/docs/agents/', (c) => c.html(<AgentsIndex path="/docs/agents/" />))
+  app.get('/docs/agents/cli', (c) => c.html(<AgentsCli path={c.req.path} />))
 
   // 概念
   app.get('/docs/concepts/motivation', (c) => c.html(<Motivation path={c.req.path} />))
@@ -129,6 +138,8 @@ export const registerRoutes = (app: Hono) => {
   app.get('/docs/guides/examples', (c) => c.html(<GuideExamples path={c.req.path} />))
   app.get('/docs/guides/faq', (c) => c.html(<GuideFaq path={c.req.path} />))
   app.get('/docs/guides/jsx-dom', (c) => c.html(<GuideJsxDom path={c.req.path} />))
+  app.get('/docs/guides/jsx-signal', (c) => c.html(<GuideJsxSignal path={c.req.path} />))
+  app.get('/docs/guides/migrating-to-v5', (c) => c.html(<GuideMigratingToV5 path={c.req.path} />))
 
   // 帮助器
   app.get('/docs/helpers/accepts', (c) => c.html(<HelperAccepts path={c.req.path} />))
@@ -140,6 +151,7 @@ export const registerRoutes = (app: Hono) => {
   app.get('/docs/helpers/html', (c) => c.html(<HelperHtml path={c.req.path} />))
   app.get('/docs/helpers/css', (c) => c.html(<HelperCss path={c.req.path} />))
   app.get('/docs/helpers/factory', (c) => c.html(<HelperFactory path={c.req.path} />))
+  app.get('/docs/helpers/handler', (c) => c.html(<HelperHandler path={c.req.path} />))
   app.get('/docs/helpers/jwt', (c) => c.html(<HelperJwt path={c.req.path} />))
   app.get('/docs/helpers/ssg', (c) => c.html(<HelperSsg path={c.req.path} />))
   app.get('/docs/helpers/streaming', (c) => c.html(<HelperStreaming path={c.req.path} />))
@@ -156,6 +168,7 @@ export const registerRoutes = (app: Hono) => {
 
   // 友好的重定向
   app.get('/docs/intro', (c) => c.redirect('/docs/', 301))
+  app.get('/docs/agents', (c) => c.redirect('/docs/agents/', 301))
   app.get('/docs/getting-started/install', (c) => c.redirect('/docs/getting-started/basic', 301))
   app.get('/docs/getting-started/first-app', (c) => c.redirect('/docs/getting-started/basic', 301))
 

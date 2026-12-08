@@ -14,9 +14,9 @@ const Page = ({ path }: { path: string }) => {
         <P>
           对于新项目，Cloudflare 现在推荐使用{' '}
           <a href="/docs/getting-started/cloudflare-workers">Cloudflare Workers</a>{' '}
-          而不是 Cloudflare Pages。Workers 支持静态资源，并且提供更丰富的功能集。如果你要开始一个新的全栈应用，请参阅{' '}
-          <a href="/docs/getting-started/cloudflare-workers-vite">Cloudflare Workers + Vite</a>
-          ，它是这套 Pages 方案的继任者。
+          而不是 Cloudflare Pages。Workers 支持静态资源，并且提供更丰富的功能集。
+          <code>hono/cloudflare-pages</code> 适配器已在 Hono v5 中移除，且没有替代品。本页适用于 Hono
+          v4。
         </P>
       </Callout>
       <P>

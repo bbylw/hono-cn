@@ -1,7 +1,7 @@
 import { SIDEBAR } from '../lib/docs'
 import type { DocItem } from '../lib/docs'
 
-const VERSION = '4.13.23'
+const VERSION = '5.0.0'
 
 type LayoutProps = {
   title: string
