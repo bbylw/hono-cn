@@ -102,7 +102,6 @@ export const Layout = ({ title, description, path, children }: LayoutProps) => {
             <a class="hf-logo" href="/">
               <span class="flame">🔥</span>
               Hono
-              <span class="cn">中文文档</span>
             </a>
             <nav class="hf-nav">
               <a href="/" class={path === '/' ? 'active' : ''}>首页</a>
@@ -182,7 +181,7 @@ type DocPageProps = {
 export const DocPage = ({ title, description, path, lead, children, prev, next }: DocPageProps) => {
   return (
     <Layout
-      title={`${title} - Hono 中文文档`}
+      title={`${title} - Hono`}
       description={description}
       path={path}
     >

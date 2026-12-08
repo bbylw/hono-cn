@@ -5,7 +5,7 @@ import { SIDEBAR, DOC_INTRO } from '../../lib/docs'
 const Page = ({ path }: { path: string }) => {
   return (
     <Layout
-      title="文档 - Hono 中文文档"
+      title="文档 - Hono"
       description="Hono —— 在日语中意为「火焰」—— 是一个小巧、简单、极致快速的 Web 框架。"
       path={path}
     >

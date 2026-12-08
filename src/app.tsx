@@ -177,7 +177,7 @@ export const registerRoutes = (app: Hono) => {
       <html lang="zh-CN">
         <head>
           <meta charset="UTF-8" />
-          <title>404 - Hono 中文文档</title>
+          <title>404 - Hono</title>
           <link rel="stylesheet" href="/styles.css" />
         </head>
         <body>

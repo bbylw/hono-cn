@@ -32,7 +32,7 @@ const USERS = [
 const Page = ({ path }: { path: string }) => {
   return (
     <Layout
-      title="Hono - 中文文档"
+      title="Hono"
       description="Hono —— 在日语中意为「火焰」—— 构建于 Web 标准之上的小巧、简单且极致快速的 Web 框架。"
       path={path}
     >
