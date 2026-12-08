@@ -1,13 +1,14 @@
 {
   "name": "hono-cn",
   "private": true,
+  "type": "module",
   "engines": {
     "node": "26.x"
   },
   "scripts": {
     "dev": "vercel dev",
     "typecheck": "bunx tsc --noEmit",
-    "build:check": "bun build ./index.ts --target node --format cjs --outdir dist"
+    "build:check": "bun build ./index.ts --target node --format esm --outdir dist"
   },
   "dependencies": {
     "hono": "^5.0.0"

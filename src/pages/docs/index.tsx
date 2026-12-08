@@ -1,6 +1,6 @@
-import { Layout } from '../../components/Layout'
-import { P, Callout, H2, Code, Table } from '../../components/ui'
-import { SIDEBAR, DOC_INTRO } from '../../lib/docs'
+import { Layout } from '../../components/Layout.js'
+import { P, Callout, H2, Code, Table } from '../../components/ui.js'
+import { SIDEBAR, DOC_INTRO } from '../../lib/docs.js'
 
 const Page = ({ path }: { path: string }) => {
   return (

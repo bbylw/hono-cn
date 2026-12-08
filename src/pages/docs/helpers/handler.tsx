@@ -1,5 +1,5 @@
-import { DocPage, findPrevNext } from '../../../components/Layout'
-import { P, Callout, H2, H3, Code, Table } from '../../../components/ui'
+import { DocPage, findPrevNext } from '../../../components/Layout.js'
+import { P, Callout, H2, H3, Code, Table } from '../../../components/ui.js'
 
 const Experimental = () => (
   <span
